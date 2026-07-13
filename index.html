@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Game</title>
+  <link rel="stylesheet" href="css/cricket.css">
+</head>
+
+<body>
+  <h1>Bat Ball Stump - Game</h1>
+  <button class="btn options" id="bat" onclick="playGame(1)"><img src="images/bat.png" alt="Bat"></button>
+  <button class="btn options" id="ball" onclick="playGame(2)"><img src="images/ball.png" alt=""></button>
+  <button class="btn options" id="stump" onclick="playGame(3)"><img src="images/stump.png" alt=""></button><br>
+  <button class="btn" id="reset" onclick="reset()">Reset</button>
+  <h2 id="user-choice"></h2>
+  <h2 id="computer-choice"></h2>
+  <h2 id="win-summary"></h2>
+  <hr>
+  <h2 id="win-score"></h2>
+  <h2 id="lost-score"></h2>
+  <h2 id="tie-score"></h2>
+  <script>
+    let scoreStr = localStorage.getItem('Score');
+    let score;
+    if (scoreStr === null) {
+      score = {
+        win: 0, lost: 0, tie: 0,
+      }
+    } else {
+      score = JSON.parse(scoreStr);
+    }
+    const userChoice = document.querySelector('#user-choice');
+    const computerChoice = document.querySelector('#computer-choice');
+    const winSummary = document.querySelector('#win-summary');
+    const winScore = document.body.querySelector('#win-score');
+    const lostScore = document.body.querySelector('#lost-score');
+    const tieScore = document.body.querySelector('#tie-score');
+
+    displayScore();
+
+    function displayScore() {
+      winScore.innerText = `Win : ${score.win}`;
+      lostScore.innerText = `Lost : ${score.lost}`;
+      tieScore.innerText = `Tie : ${score.tie}`;
+    }
+
+    function reset() {
+      localStorage.removeItem('Score');
+
+      score.win = 0;
+      score.lost = 0;
+      score.tie = 0;
+
+      userChoice.innerText = '';
+      computerChoice.innerText = '';
+      winSummary.innerText = '';
+
+      displayScore();
+    }
+
+    function playGame(user) {
+      let computer = Math.floor(Math.random() * 3) + 1;
+      if (user === 1) {
+        userChoice.innerText = 'User: Bat';
+      }
+      else if (user === 2) {
+        userChoice.innerText = 'User: Ball';
+      }
+      else if (user === 3) {
+        userChoice.innerText = 'User: Stump';
+      }
+
+      if (computer === 1) {
+        computerChoice.innerText = 'Computer: Bat';
+      }
+      else if (computer === 2) {
+        computerChoice.innerText = 'Computer: Ball';
+      }
+      else if (computer === 3) {
+        computerChoice.innerText = 'Computer: Stump';
+      }
+
+      if ((user === 1 && computer === 2) || (user === 2 && computer === 3) || (user === 3 && computer === 1)) {
+        winSummary.innerText = 'User Won !!'
+        score.win++;
+      }
+      else if ((user === 2 && computer === 1) || (user === 3 && computer === 2) || (user === 1 && computer === 3)) {
+        winSummary.innerText = 'Computer Won !!'
+        score.lost++;
+      }
+      else {
+        winSummary.innerText = 'Tie !!'
+        score.tie++;
+      }
+
+      localStorage.setItem('Score', JSON.stringify(score));
+
+      displayScore();
+    }
+  </script>
+</body>
+
+</html>
